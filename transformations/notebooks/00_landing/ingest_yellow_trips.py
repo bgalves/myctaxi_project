@@ -1,10 +1,18 @@
 # Databricks notebook source
-import urllib.request
 import os
+import sys
+
+project_root = os.path.abspath(os.path.join(os.getcwd(), "../.."))
+
+if project_root not in sys.path:
+    sys.path.append(project_root)
+
+import urllib.request
 import shutil
 from datetime import datetime
 from datetime import date, timezone
 from dateutil.relativedelta import relativedelta
+from modules.data_loader.file_downloader import download_file
 
 
 # Obtains the year-month for 2 months prior to the current month in yyyy-MM format
@@ -33,15 +41,8 @@ except:
         # Construct the URL for the Parquet file corresponding to this month
         url = f"https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_{formatted_date}.parquet"
 
-        # Open a connection and stream the remote file
-        response = urllib.request.urlopen(url)
-
-        # Create the local directory for this date's data
-        os.makedirs(dir_path, exist_ok=True)
-
-        # Save the streamed content to the local file in binary mode
-        with open(local_path, 'wb') as f:
-            shutil.copyfileobj(response, f)  # Copy data from response to file
+        # Download the file
+        download_file(url, dir_path, local_path)
         
         # Set continue_downstream to yes if the file was loaded
         dbutils.jobs.taskValues.set(key="continue_downstream", value="yes")
