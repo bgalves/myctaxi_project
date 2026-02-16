@@ -1,7 +1,15 @@
-# Databricks notebook source
+import os
+import sys
+
+project_root = os.path.abspath(os.path.join(os.getcwd(), "../.."))
+
+if project_root not in sys.path:
+    sys.path.append(project_root)
+
 from pyspark.sql.functions import count, max, min, avg, sum, round
 from dateutil.relativedelta import relativedelta
 from datetime import date, datetime
+from modules.utils.date_utils import get_month_start_n_months_ago
 
 # COMMAND ----------
 
@@ -9,6 +17,7 @@ from datetime import date, datetime
 today = datetime.strptime("2025-08-17", "%Y-%m-%d")
 
 two_months_ago_start = today.replace(day=1) - relativedelta(months=2)
+#two_months_ago_start = get_month_start_n_months_ago(2)
 
 # COMMAND ----------
 

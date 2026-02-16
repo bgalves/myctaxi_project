@@ -1,7 +1,15 @@
-# Databricks notebook source
+import os
+import sys
+
+project_root = os.path.abspath(os.path.join(os.getcwd(), "../.."))
+
+if project_root not in sys.path:
+    sys.path.append(project_root)
+
 from pyspark.sql.functions import col, when, timestamp_diff
 from datetime import date
 from dateutil.relativedelta import relativedelta
+from modules.utils.date_utils import get_month_start_n_months_ago
 
 # COMMAND ----------
 
@@ -10,10 +18,11 @@ from dateutil.relativedelta import relativedelta
 today = "2025-08-17"
 
 two_months_ago_start = date.fromisoformat(today).replace(day=1) - relativedelta(months=2)
+#two_months_ago_start = get_month_start_n_months_ago(2)
 
 # Get the first day of the month one month ago
 one_month_ago_start = date.fromisoformat(today).replace(day=1) - relativedelta(months=1)
-
+#one_month_ago_start = get_month_start_n_months_ago(1)
 #df = spark.read.table("myctaxi.01_bronze.yellow_trips_raw")
 
 # COMMAND ----------
