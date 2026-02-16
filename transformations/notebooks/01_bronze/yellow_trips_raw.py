@@ -11,7 +11,7 @@ from pyspark.sql.functions import current_timestamp
 from dateutil.relativedelta import relativedelta
 from datetime import datetime
 from modules.utils.date_utils import get_target_yyyy_mm
-from modules.data_loader.transformations.metadata import add_processed_timestamp
+from modules.transformations.metadata import add_processed_timestamp
 
 # COMMAND ----------
 
